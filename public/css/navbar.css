@@ -1,0 +1,183 @@
+/* BODY PADDING - Agar konten tidak tertutup navbar */
+body {
+    padding-top: 80px;
+}
+
+/* Navbar Main Styling */
+#mainNavbar {
+    background: linear-gradient(90deg, #0a1628 0%, #14213d 100%);
+    padding: 0.5rem 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    overflow: visible !important;
+    z-index: 1030;
+    transition: all 0.3s ease;
+}
+
+/* Navbar saat scroll */
+#mainNavbar.scrolled {
+    padding: 0.3rem 0;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+#mainNavbar .navbar-brand img {
+    transition: transform 0.3s ease;
+}
+
+#mainNavbar .navbar-brand:hover img {
+    transform: scale(1.05);
+}
+
+/* Nav Links */
+#mainNavbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#mainNavbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: #3d5af1;
+    transition: width 0.3s ease;
+}
+
+#mainNavbar .nav-link:hover::after,
+#mainNavbar .nav-link.active::after {
+    width: 60%;
+}
+
+#mainNavbar .nav-link:hover {
+    color: #3d5af1 !important;
+}
+
+/* Custom Dropdown Arrow */
+.dropdown-toggle-custom::after {
+    display: none !important;
+}
+
+.dropdown-toggle-custom i {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-toggle-custom:hover i,
+.dropdown-toggle-custom[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+/* DROPDOWN STYLING */
+.dropdown-persib {
+    background: #2c3e7d !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5) !important;
+    margin-top: 0.8rem !important;
+    padding: 0 !important;
+    min-width: 250px;
+    position: absolute !important;
+    z-index: 9999 !important;
+}
+
+.nav-item.dropdown {
+    position: relative;
+    z-index: 1000;
+}
+
+.dropdown-persib .dropdown-item {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.5px;
+    padding: 1.2rem 2rem !important;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent !important;
+}
+
+.dropdown-persib .dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-persib .dropdown-item:hover {
+    background: #3d5af1 !important;
+    color: #ffffff !important;
+    padding-left: 2.5rem !important;
+}
+
+.dropdown-persib .dropdown-item:active {
+    background: #3d5af1 !important;
+}
+
+/* Login Button */
+.btn-login {
+    background: #ffffff;
+    color: #14213d;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    border: 2px solid #ffffff;
+}
+
+.btn-login:hover {
+    background: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Decorative Blue Wave */
+.navbar-wave {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 400px;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 0%, #3d5af1 100%);
+    clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 991px) {
+    body {
+        padding-top: 70px;
+    }
+
+    #mainNavbar .navbar-nav {
+        padding: 1rem 0;
+    }
+
+    #mainNavbar .nav-link {
+        padding: 0.75rem 1rem !important;
+    }
+
+    .navbar-wave {
+        display: none;
+    }
+
+    .btn-login {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .dropdown-persib {
+        border-radius: 8px !important;
+        margin-top: 0.5rem !important;
+        position: relative !important;
+    }
+}

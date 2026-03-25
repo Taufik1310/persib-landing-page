@@ -1,0 +1,311 @@
+.matches-section {
+    background: linear-gradient(180deg, #0a1628 0%, #14213d 100%);
+    padding: 5rem 0;
+    margin-top: 0;
+}
+
+/* Header */
+.matches-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.matches-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Countdown Timer - KUNING NEON */
+.next-match-countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+.countdown-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-value {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #FFD700; /* KUNING NEON */
+    line-height: 1;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                 0 0 40px rgba(255, 215, 0, 0.5),
+                 0 0 60px rgba(255, 215, 0, 0.3);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                     0 0 40px rgba(255, 215, 0, 0.5),
+                     0 0 60px rgba(255, 215, 0, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(255, 215, 0, 1),
+                     0 0 60px rgba(255, 215, 0, 0.7),
+                     0 0 90px rgba(255, 215, 0, 0.5);
+    }
+}
+
+.countdown-label-small {
+    font-size: 0.75rem;
+    color: #FFD700; /* KUNING NEON */
+    font-weight: 600;
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+}
+
+.countdown-separator {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #FFD700; /* KUNING NEON */
+    margin: 0 0.25rem;
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.3; }
+}
+
+/* HORIZONTAL SCROLL CONTAINER */
+.matches-grid {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 1.5rem;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll di iOS */
+}
+
+/* Scrollbar Styling */
+.matches-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.matches-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.matches-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.5);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.matches-grid::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.8);
+}
+
+/* Match Card - FIXED WIDTH untuk horizontal scroll */
+.match-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-width: 320px; /* PENTING: Fixed width */
+    flex-shrink: 0; /* PENTING: Tidak mengecil */
+}
+
+.match-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #FFD700 0%, #0066CC 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.match-card:hover {
+    border-color: rgba(255, 215, 0, 0.5);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+}
+
+.match-card:hover::before {
+    opacity: 1;
+}
+
+/* League Badge */
+.league-badge {
+    margin-bottom: 1rem;
+}
+
+.league-badge img {
+    height: 50px;
+    width: auto;
+}
+
+/* Match Info */
+.match-info {
+    margin-bottom: 1.5rem;
+}
+
+.match-day {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.match-time {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.match-stadium {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+/* Big Date Display */
+.match-date-big {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    margin: 1.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Teams */
+.match-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.team:hover {
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 1rem;
+}
+
+.team-logo {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.team-name {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Scroll Hint Gradient */
+.matches-grid::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 20px;
+    width: 100px;
+    background: linear-gradient(to right, transparent, #14213d);
+    pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .matches-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .next-match-countdown {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .matches-title {
+        font-size: 2rem;
+    }
+
+    .countdown-value {
+        font-size: 2.5rem;
+    }
+
+    .match-card {
+        min-width: 280px;
+    }
+}
+
+@media (max-width: 576px) {
+    .matches-section {
+        padding: 3rem 0;
+    }
+
+    .matches-title {
+        font-size: 1.5rem;
+    }
+
+    .countdown-value {
+        font-size: 2rem;
+    }
+
+    .countdown-separator {
+        font-size: 1.8rem;
+    }
+
+    .match-date-big {
+        font-size: 3rem;
+    }
+
+    .match-card {
+        min-width: 260px;
+    }
+
+    .matches-grid::-webkit-scrollbar {
+        height: 6px;
+    }
+}
